@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "signet-lite"
+version = "0.1.0"
+description = "Lightweight persistent memory for CLI agents using SQLite + FTS5 full-text search"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+keywords = ["ai", "llm", "agents", "memory", "sqlite", "fts5"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/nguyenminhduc9988/signet-lite"
+Repository = "https://github.com/nguyenminhduc9988/signet-lite"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/signet_lite"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.coverage.run]
+source = ["src/signet_lite"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
